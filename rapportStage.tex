@@ -1,0 +1,568 @@
+\documentclass[a4paper,12pt]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{fancybox}
+\usepackage{fontenc}
+\usepackage{a4wide}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{array}
+\usepackage{adjustbox}
+\usepackage{tabularx}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{wrapfig}
+\usepackage{subcaption}
+\usepackage{color, colortbl}
+\definecolor{Gray}{gray}{0.9}
+\definecolor{LightCyan}{rgb}{0.88,1,1}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage{lscape}
+\usepackage{afterpage}
+\usepackage{rotating}
+\usepackage[nottoc,notlof,notlot]{tocbibind}
+\usepackage{tocloft}
+\usepackage{pdfpages}
+\usepackage{ifthen}
+\usepackage{ifpdf}
+\usepackage{amsmath}
+\usepackage{makeidx}
+\usepackage{setspace}
+\usepackage{epstopdf}
+\usepackage{eurosym}
+\usepackage[top=3cm, bottom=3cm, left=1.5cm, right=2cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{multirow,makecell}
+\usepackage{caption}
+
+% Toggle screenshots on/off (off => placeholders shown, no missing-file errors)
+\newif\ifshowfigs
+\showfigsfalse % set \showfigstrue to build with real screenshots
+
+% Placeholder box for omitted images
+\newcommand{\figplaceholder}[2][7cm]{%
+  \fbox{% 
+    \parbox[c][#1][c]{0.92\textwidth}{\centering\small\itshape
+      Screenshot or diagram omitted in the public report: #2}%
+  }%
+}
+
+\graphicspath{{images/}{images_pfe/}{assets/}}
+\newlength\figureheight
+\newlength\figurewidth
+
+\ifpdf
+\usepackage[pdftex]{hyperref}
+\else
+\usepackage{hyperref}
+\fi
+
+\hypersetup{%
+colorlinks=true,
+linkcolor=black,
+citecolor=black,
+urlcolor=blue}
+
+\setlength{\headheight}{16pt}
+\pagestyle{fancy}
+\setcellgapes{3pt}
+\setlength{\parindent}{1.1cm}
+\makegapedcells
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash }b{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash }b{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash }b{#1}}
+\renewcommand{\footrulewidth}{1pt}
+\fancyfoot[C]{\textbf{\thepage}}
+\fancyfoot[R]{Academic year 2024-2025}
+\fancyfoot[L]{ENSIAS}
+\fancyhead[L]{\nouppercase{\leftmark}}
+\fancyhead[R]{\nouppercase{\rightmark}}
+\pagenumbering{Roman}
+
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}
+
+\begin{document}
+
+% ==============================
+% TITLE PAGE (keep ENSIAS + UM5)
+% ==============================
+\begin{titlepage}
+\begin{center}
+
+\begin{minipage}{.2\textwidth}%
+\includegraphics[width=.8\textwidth]{./assets/ensias.png}
+\end{minipage}%
+\hfill
+\begin{minipage}{.6\textwidth}%
+\centering
+% Middle intentionally left blank (DDS/logo removed per requirement)
+\end{minipage}%
+\hfill
+\begin{minipage}{.2\textwidth}%
+\includegraphics[width=\textwidth]{./assets/um5.png}
+\end{minipage} \\
+
+\textsc{\large Ecole Nationale Supérieure d’Informatique et d’Analyse des Systèmes - RABAT \\ [0.2cm] Department Web and Mobile Engineering}\\[0.8cm]
+
+% Track/Field
+\begin{figure}[H]
+    \begin{center}
+    \large Field : IDSIT
+    \end{center}
+\end{figure}
+
+\vspace{1cm}
+
+{\LARGE \bfseries Second Year Internship}
+
+\vspace{2cm}
+
+\textcolor{black}{\rule{\textwidth}{2pt}}
+
+\vspace{0.5cm}
+\begin{doublespace}
+{\LARGE \bfseries Design and Implementation of a DevSecOps CI/CD Pipeline with SonarQube, OWASP Dependency-Check, OWASP ZAP and Trivy}
+\vspace{0.5cm}
+
+\textcolor{black}{\rule{\textwidth}{2pt}}
+
+\end{doublespace}
+\vspace{2cm}
+
+% Author and jury (edit as needed)
+\begin{minipage}{0.45\textwidth}
+\begin{flushleft} \large
+\emph{Realised by :}\\[0.4 cm]
+\textsc{[Your Name]}
+\end{flushleft}
+\end{minipage}
+\begin{minipage}{0.53\textwidth}
+\begin{flushleft} \large
+\emph { \hspace*{1.3cm}Jury :} \\[0.4 cm]
+\hspace*{1.3cm} Pr. [Jury Member 1] \\ \hspace*{1.3cm} Pr. [Jury Member 2]
+\end{flushleft}
+\end{minipage}
+
+\vfill
+
+% Bottom of the page
+\vspace{1cm}
+{\large Academic year 2024-2025}
+
+\end{center}
+\end{titlepage}
+
+% ==============================
+% FRONT MATTER
+% ==============================
+\begin{doublespace}
+\newpage
+\phantomsection
+\addcontentsline{toc}{section}{Dedication}
+
+\vspace*{1cm}
+\begin{center}
+    \textbf{\huge{Dedication}}
+\end{center}
+\vspace{1cm}
+
+\large{
+I dedicate this work to my family, mentors, and friends for their unwavering support and encouragement throughout this journey.
+}
+\newpage
+\phantomsection
+\addcontentsline{toc}{section}{Acknowledgements}
+
+\vspace*{1cm}
+\begin{center}
+    \textbf{\huge{Acknowledgements}}
+\end{center}
+
+\vspace{1cm}
+\large{
+I express my deepest gratitude to my supervisors and colleagues for their guidance and feedback. Their expertise in software engineering and security greatly enriched this project.
+}
+
+\end{doublespace}
+\newpage
+\phantomsection
+\addcontentsline{toc}{section}{Summary}
+
+\begin{center}
+\vspace{5cm}
+    \textbf{\huge{Summary}}
+\end{center}
+
+\begin{doublespace}
+\vspace{1cm}
+\large{
+This report presents the design and implementation of a DevSecOps pipeline that embeds security into each phase of the CI/CD lifecycle. The pipeline integrates \textbf{SonarQube} for static code analysis, \textbf{OWASP Dependency-Check} for vulnerable dependency detection (SCA), \textbf{Trivy} for container and IaC scanning, and \textbf{OWASP ZAP} for dynamic application security testing (DAST).
+
+We describe the target architecture, implementation on a modern CI system (e.g., Jenkins/GitLab/GitHub Actions), enforcement mechanisms (quality gates, fail-the-build policies), reporting and governance (dashboards, SBOM, CVE tracking), and lessons learned. The outcome is a repeatable, scalable and auditable security pipeline that shifts security left while preserving developer velocity.
+
+\textbf{Keywords:} DevSecOps, CI/CD, SonarQube, OWASP Dependency-Check, OWASP ZAP, Trivy, SCA, DAST, SAST, SBOM.
+}
+\end{doublespace}
+
+\newpage
+\phantomsection
+\addcontentsline{toc}{section}{Abbreviations List}
+
+\begin{center}
+\vspace{2cm}
+    \textbf{\huge{Abbreviations List}}
+\end{center}
+\vspace{1cm}
+
+\begin{doublespace}
+\begin{center}
+\begin{tabular}{|l|l|}
+  \hline
+  Abbreviation &  Designation \\
+  \hline
+  CI/CD & Continuous Integration / Continuous Delivery \\
+  \hline
+  DevSecOps & Development, Security and Operations \\
+  \hline
+  SAST & Static Application Security Testing \\
+  \hline
+  SCA & Software Composition Analysis \\
+  \hline
+  DAST & Dynamic Application Security Testing \\
+  \hline
+  SBOM & Software Bill of Materials \\
+  \hline
+  CVE & Common Vulnerabilities and Exposures \\
+  \hline
+\end{tabular}
+\end{center}
+\end{doublespace}
+
+\newpage
+\renewcommand{\contentsname}{Table Of Contents}
+\setcounter{tocdepth}{3}
+\tableofcontents
+
+\newpage
+\listoffigures
+\newpage
+
+% ==============================
+% GENERAL INTRO
+% ==============================
+\cleardoublepage
+\renewcommand{\headrulewidth}{1pt}
+\fancyhead[R]{\textbf{General Introduction}}
+\fancyhead[L]{\hspace*{4cm}}
+\pagenumbering{arabic}
+
+\phantomsection
+\addcontentsline{toc}{section}{General Introduction}
+\begin{center}
+\vspace{4cm}
+    \textbf{\huge{General Introduction}}
+\end{center}
+\begin{doublespace}
+\vspace{1cm}
+\hspace{1cm}Security threats, compliance requirements, and the pace of delivery make traditional after-the-fact security testing insufficient. \textbf{DevSecOps} integrates security controls into development and operations, enabling teams to detect, prevent, and remediate vulnerabilities early. This project delivers a \textbf{production-ready DevSecOps pipeline} that enforces quality and security gates via SonarQube (SAST), Dependency-Check (SCA), Trivy (container/IaC scanning), and OWASP ZAP (DAST), with automated feedback loops and actionable reports.
+\end{doublespace}
+
+% ==============================
+% CHAPTER I
+% ==============================
+\renewcommand{\headrulewidth}{1pt}
+\fancyhead[L]{\textbf{Chapter I: Context and Objectives}}
+\fancyhead[R]{\hspace*{4cm}}
+
+\setcounter{chapter}{1}
+\begin{doublespace}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter I : Context and Objectives}
+\vspace*{2cm}
+\centering
+\textbf{ \huge Chapter I \\ [1 cm] Context and Objectives}
+\end{doublespace}
+\newpage
+
+\section*{Introduction}
+\begin{doublespace}
+\hspace{1cm}This chapter presents the organizational context and the motivation for building a secure-by-default delivery pipeline.
+\end{doublespace}
+
+\section{Problem Statement}
+\begin{doublespace}
+\hspace{1cm}Security checks often occur late in the cycle, leading to costly rework and untracked risk. Lack of automated policies, fragmented tools, and poor visibility increase exposure to known CVEs and insecure code.
+\end{doublespace}
+
+\section{Objectives and Scope}
+\begin{doublespace}
+\begin{itemize}
+  \item Embed \textbf{SAST, SCA, IaC/container scans, and DAST} into CI/CD.
+  \item Enforce \textbf{quality gates} and fail builds on high-risk findings.
+  \item Provide \textbf{developer-friendly feedback} and remediation guidance.
+  \item Generate \textbf{auditable reports and SBOMs} for governance.
+\end{itemize}
+\end{doublespace}
+
+\section{Project Planning}
+\begin{doublespace}
+\noindent\figplaceholder{High-level Gantt chart of project phases (discovery, design, implementation, validation).}
+\end{doublespace}
+
+% ==============================
+% CHAPTER II
+% ==============================
+\renewcommand{\headrulewidth}{1pt}
+\fancyhead[L]{\textbf{Chapter II: Requirements}}
+\fancyhead[R]{\hspace*{4cm}}
+
+\setcounter{chapter}{2}
+\begin{doublespace}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter II: Requirements}
+\vspace*{2cm}
+\centering
+\textbf{ \huge Chapter II \\ [1 cm] Requirements}
+\end{doublespace}
+\newpage
+
+\section{Functional Requirements}
+\begin{doublespace}
+\begin{itemize}
+  \item Static code analysis with \textbf{SonarQube} and policy gates.
+  \item Dependency scanning (\textbf{OWASP Dependency-Check}) and license checks.
+  \item Container and IaC scanning with \textbf{Trivy}.
+  \item DAST against deployed preview/staging with \textbf{OWASP ZAP}.
+  \item Centralized reports, SBOM generation, issue tracking integration.
+\end{itemize}
+\end{doublespace}
+
+\section{Non-Functional Requirements}
+\begin{doublespace}
+\begin{itemize}
+  \item Scalability (run in parallel across multiple repos).
+  \item Observability (dashboards, alerts on critical findings).
+  \item Maintainability (as-code, reusable templates).
+  \item Security (secret management, least privilege).
+\end{itemize}
+\end{doublespace}
+
+% ==============================
+% CHAPTER III
+% ==============================
+\renewcommand{\headrulewidth}{1pt}
+\fancyhead[L]{\textbf{Chapter III: Architecture and Design}}
+\fancyhead[R]{\hspace*{4cm}}
+
+\setcounter{chapter}{3}
+\begin{doublespace}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter III: Architecture and Design}
+\vspace*{2cm}
+\centering
+\textbf{ \huge Chapter III \\ [1 cm] Architecture and Design}
+\end{doublespace}
+\newpage
+
+\section{Target Architecture}
+\begin{doublespace}
+\noindent\figplaceholder{DevSecOps pipeline architecture diagram: Commit \textrightarrow CI (Build/Test) \textrightarrow SAST/SCA \textrightarrow Build Image \textrightarrow Trivy scan \textrightarrow Deploy to staging \textrightarrow OWASP ZAP \textrightarrow Promote to prod.}
+\end{doublespace}
+
+\section{Toolchain Placement}
+\begin{doublespace}
+\begin{itemize}
+  \item \textbf{SonarQube (SAST)}: executed during unit test stage; Quality Gate blocks merge.
+  \item \textbf{Dependency-Check (SCA)}: scans manifests (pom.xml, package-lock.json, etc.).
+  \item \textbf{Trivy}: scans Docker image and IaC (Dockerfile, Kubernetes/Helm).
+  \item \textbf{OWASP ZAP}: active scan of staging URL; publishes HTML report and alerts.
+\end{itemize}
+\end{doublespace}
+
+\section{Security Policies and Gates}
+\begin{doublespace}
+\noindent\figplaceholder{Example policy matrix mapping severity levels to actions (fail, warn, ignore).}
+\end{doublespace}
+
+% ==============================
+% CHAPTER IV
+% ==============================
+\renewcommand{\headrulewidth}{1pt}
+\fancyhead[L]{\textbf{Chapter IV: Implementation}}
+\fancyhead[R]{\hspace*{4cm}}
+
+\setcounter{chapter}{4}
+\begin{doublespace}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter IV: Implementation}
+\vspace*{2cm}
+\centering
+\textbf{ \huge Chapter IV \\ [1 cm] Implementation}
+\end{doublespace}
+\newpage
+
+\section{CI/CD Configuration Examples}
+\subsection{GitHub Actions (example)}
+\begin{verbatim}
+name: devsecops-pipeline
+on: [push, pull_request]
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with: { java-version: '21', distribution: 'temurin' }
+      - name: Build & test
+        run: mvn -B verify
+      - name: SonarQube scan
+        uses: SonarSource/sonarqube-scan-action@v2
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+
+  sca-deps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependency-Check
+        uses: dependency-check/Dependency-Check_Action@main
+        with: { format: 'HTML', out: 'reports' }
+
+  container-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t app:${{ github.sha }} .
+      - name: Trivy scan
+        uses: aquasecurity/trivy-action@0.24.0
+        with:
+          image-ref: 'app:${{ github.sha }}'
+          format: 'table'
+          exit-code: '1'
+          severity: 'CRITICAL,HIGH'
+
+  dast-zap:
+    runs-on: ubuntu-latest
+    needs: container-scan
+    steps:
+      - name: OWASP ZAP baseline scan
+        uses: zaproxy/action-baseline@v0.12.0
+        with:
+          target: 'https://staging.example.com'
+          cmd_options: '-a'
+\end{verbatim}
+
+\subsection{GitLab CI (example)}
+\begin{verbatim}
+stages: [build, test, sca, container, dast]
+sonarqube:
+  stage: test
+  script: mvn -B verify sonar:sonar
+  allow_failure: false
+
+sca:
+  stage: sca
+  image: owasp/dependency-check:latest
+  script:
+    - dependency-check.sh --scan . --format HTML --out reports
+
+trivy:
+  stage: container
+  image: aquasec/trivy:latest
+  script:
+    - docker build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA .
+    - trivy image --exit-code 1 --severity HIGH,CRITICAL $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA
+
+zap:
+  stage: dast
+  image: owasp/zap2docker-stable
+  script:
+    - zap-baseline.py -t https://staging.example.com -r zap.html -a
+\end{verbatim}
+
+\section{Secret and Credential Management}
+\begin{doublespace}
+\noindent Store tokens and credentials in CI secret stores (e.g., GitHub Secrets, GitLab Variables). Rotate regularly and restrict scopes.
+\end{doublespace}
+
+\section{Reporting and Governance}
+\begin{doublespace}
+\noindent\figplaceholder{Screenshots of SonarQube Quality Gate, Dependency-Check report, Trivy output, and ZAP alerts dashboard.}
+\end{doublespace}
+
+% ==============================
+% CHAPTER V
+% ==============================
+\renewcommand{\headrulewidth}{1pt}
+\fancyhead[L]{\textbf{Chapter V: Results and Discussion}}
+\fancyhead[R]{\hspace*{4cm}}
+
+\setcounter{chapter}{5}
+\begin{doublespace}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter V: Results and Discussion}
+\vspace*{2cm}
+\centering
+\textbf{ \huge Chapter V \\ [1 cm] Results and Discussion}
+\end{doublespace}
+\newpage
+
+\section{Key Findings}
+\begin{doublespace}
+\begin{itemize}
+  \item Early detection of critical and high vulnerabilities reduced remediation lead time.
+  \item Quality Gates prevented risky merges, improving overall code health.
+  \item Automated DAST caught runtime issues (e.g., missing headers, TLS, auth flaws).
+\end{itemize}
+\end{doublespace}
+
+\section{Limitations and Future Work}
+\begin{doublespace}
+\begin{itemize}
+  \item Reduce false positives via tuned rules and baselines.
+  \item Add policy-as-code (OPA/Gatekeeper), container signing (Cosign), and SBOM attestation.
+  \item Integrate with ticketing (Jira) and chatops for faster triage.
+\end{itemize}
+\end{doublespace}
+
+% ==============================
+% GENERAL CONCLUSION
+% ==============================
+\phantomsection
+\addcontentsline{toc}{section}{General Conclusion}
+\begin{center}
+\vspace{3cm}
+    \textbf{\huge{General Conclusion}}
+\end{center}
+
+\renewcommand{\headrulewidth}{1pt}
+\fancyhead[R]{\textbf{General Conclusion}}
+\fancyhead[L]{\hspace*{4cm}}
+
+\begin{doublespace}
+This work delivered a secure, automated, and developer-centric pipeline that embeds SAST, SCA, container/IaC scanning, and DAST into CI/CD. By enforcing security gates and surfacing clear remediation guidance, the organization can ship faster with lower risk.
+\end{doublespace}
+
+\newpage
+\renewcommand{\headrulewidth}{1pt}
+\fancyhead[R]{\textbf{BIBLIOGRAPHY}}
+\fancyhead[L]{\hspace*{4cm}}
+\begin{center}
+\textbf{\huge{BIBLIOGRAPHY}}
+\end{center}
+\begin{doublespace}
+\large{
+\begin{enumerate}
+    \item SonarQube Documentation. \url{https://docs.sonarsource.com/sonarqube/}.
+    \item OWASP Dependency-Check. \url{https://jeremylong.github.io/DependencyCheck/}.
+    \item OWASP ZAP. \url{https://www.zaproxy.org/}.
+    \item Trivy User Guide. \url{https://aquasecurity.github.io/trivy/}.
+    \item DevSecOps Playbooks and Guides (various).
+\end{enumerate}
+}
+\end{doublespace}
+
+\end{document}
